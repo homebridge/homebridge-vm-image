@@ -39,7 +39,9 @@ jobs:
   # Builds the package. This job installs programs from outside (qemu, UTM), so it gets no
   # token that can write: the file goes to the release in the next job.
   package-for-utm-vm:
-    runs-on: macos-latest
+    # MACOS26_RUNNER is an org variable, set by hand while our own macOS 26 runner is on.
+    # Without it, the job runs on GitHub's macOS 26 runners.
+    runs-on: ${{ vars.MACOS26_RUNNER || 'macos-26' }}
     permissions:
       contents: read  # checkout
       actions: read   # download the image that the Stage 2 run built
